@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import pandas as pd
 import streamlit as st
 
@@ -17,10 +19,15 @@ months = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
+# saved predictions live in the browser session (cleared when the page is refreshed)
+if "history" not in st.session_state:
+    st.session_state.history = []
+
 with st.form("game", border=True):
     left, mid, right = st.columns(3)
     with left:
         st.markdown("**:blue[:material/sell:] Price and audience**")
+        game_name = st.text_input("Game name (optional)", placeholder="My new game")
         price = st.number_input("Launch price ($, 0 = free)", min_value=0.0, max_value=100.0, value=14.99, step=1.0)
         is_mature = st.toggle("Mature content (17+)", value=False)
         desc_length = st.slider("Short description length (characters)", 0, 300, 200)
@@ -73,3 +80,36 @@ if submitted:
                   border=True, icon=":material/casino:")
         c2.metric("Average game", f"{base_rate:.0%}", border=True, icon=":material/groups:")
         st.progress(float(proba), text=f"{proba:.0%} chance")
+
+    st.session_state.history.append({
+        "Game": game_name.strip() or f"Game {len(st.session_state.history) + 1}",
+        "Chance of hit": round(float(proba), 3),
+        "Verdict": "Likely hit" if likely else "Unlikely",
+        "Price ($)": price,
+        "Languages": n_languages,
+        "Genres": ", ".join(genres),
+        "Store features": ", ".join(cats),
+        "Release": f"{month}, {weekday}",
+        "Saved at": datetime.now().strftime("%H:%M:%S"),
+    })
+    st.toast("Prediction saved below", icon=":material/bookmark_added:")
+
+
+def clear_history():
+    st.session_state.history = []
+
+
+st.header("Saved predictions", divider="blue")
+if st.session_state.history:
+    saved = pd.DataFrame(st.session_state.history)
+    st.dataframe(saved, hide_index=True, width="stretch",
+                 column_config={"Chance of hit": st.column_config.ProgressColumn(format="percent", min_value=0,
+                                                                                max_value=1),
+                                "Price ($)": st.column_config.NumberColumn(format="$%.2f")})
+    with st.container(horizontal=True):
+        st.download_button("Download as CSV", saved.to_csv(index=False), file_name="saved_predictions.csv",
+                           mime="text/csv", icon=":material/download:")
+        st.button("Clear all", on_click=clear_history, icon=":material/delete:")
+    st.caption("Saved for this browser session only: refreshing the page clears the list, so download it to keep it.")
+else:
+    st.caption("Every prediction you make is saved here, so you can compare games and download them as a CSV.")
