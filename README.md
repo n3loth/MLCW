@@ -5,7 +5,7 @@ This project trains machine learning models on 52,623 Steam games released betwe
 using only information a developer knows before release: price, genres, supported languages, store features
 (for example Steam Cloud, co-op, achievements) and release timing.
 
-**Live app:** _add your Streamlit link here_
+**Live app:** https://machinist.streamlit.app/
 
 ## Results
 
