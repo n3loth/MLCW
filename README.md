@@ -45,7 +45,7 @@ download the dataset from the link above and put `games.json` in `datasets/`.
 ```
 analysis.ipynb        full analysis: data quality, cleaning, features, EDA, models, evaluation
 app.py                Streamlit app entry point (page navigation)
-pages/                Streamlit app pages: home, data explorer, preprocessing, model results, predict
+app_pages/            Streamlit app pages: home, data explorer, preprocessing, model results, predict
 .streamlit/           app theme (colours and fonts)
 utils.py              shared loading code for the app
 models/               saved final model, feature list, results and feature importance
