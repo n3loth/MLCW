@@ -1,0 +1,31 @@
+[theme]
+base = "dark"
+primaryColor = "#4CC2FF"
+backgroundColor = "#0E1621"
+secondaryBackgroundColor = "#172334"
+textColor = "#E6EDF3"
+linkColor = "#4CC2FF"
+
+# Google Fonts: Inter for text, Space Grotesk for headings
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Space Grotesk:https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+headingFontWeights = [700, 600, 600, 500, 500, 500]
+metricValueFontWeight = 600
+
+baseRadius = "0.75rem"
+buttonRadius = "0.75rem"
+borderColor = "#24344A"
+showWidgetBorder = true
+dataframeHeaderBackgroundColor = "#1D2C42"
+
+# colours used by :blue[...], st.badge(color=...) and charts
+blueColor = "#4CC2FF"
+greenColor = "#34D399"
+orangeColor = "#FFB547"
+redColor = "#FF6B6B"
+violetColor = "#A78BFA"
+chartCategoricalColors = ["#4CC2FF", "#FFB547", "#A78BFA", "#34D399", "#FF6B6B"]
+
+[theme.sidebar]
+backgroundColor = "#0A111A"
+secondaryBackgroundColor = "#172334"
