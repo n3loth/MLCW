@@ -1,0 +1,7 @@
+Step,Removed,Games left,Reason
+Raw data,0,65686,
+Remove empty pages,4823,60863,"No genres, categories or languages (mostly Steam playtest pages)"
+Remove other playtests,205,60658,Pre-release test pages that cannot receive reviews
+Remove software,481,60177,"Every genre is a software or video genre, so not a game"
+Remove price outliers,264,59913,Base price above $100
+Remove recent releases,7290,52623,Released after June 2024: too little time to collect reviews
